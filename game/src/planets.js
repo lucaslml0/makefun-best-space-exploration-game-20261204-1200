@@ -2,6 +2,9 @@
 // A planet starts unknown: name and kind known from the charts, resource
 // hidden until scanned. Scanning reveals the yield; mining drains it into
 // the ship's cargo hold. All mutable survey state lives here.
+import { CONFIG } from './config.js';
+
+const CONFIG_SCAN_DECAY = CONFIG.scanDecayPerSec;
 export class PlanetSurvey {
   constructor(planet) {
     this.planet = planet;
@@ -31,7 +34,7 @@ export class PlanetSurvey {
   holdScan(dt, scanTimeSec) {
     if (this.surveyed) return false;
     if (dt <= 0) {
-      this.scanProgress = Math.max(0, this.scanProgress - 0.12);
+      this.scanProgress = Math.max(0, this.scanProgress - CONFIG_SCAN_DECAY);
       return false;
     }
     return this.scan(dt, scanTimeSec);

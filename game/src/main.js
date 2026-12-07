@@ -22,6 +22,7 @@ const seed = seedParam ? hashSeed(seedParam) : 1;
 const shot = params.get('shot');
 
 const input = new Input(canvas);
+input.reset(); // start with a clean slate, no keys held from page load
 const game = new Game(canvas, seed);
 
 // Test hook for the headless play-test: read-only state, no cheats.

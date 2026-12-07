@@ -74,7 +74,8 @@ export class Resources {
   }
 
   // Final score: banked haul, discoveries and a time bonus added by game.js.
+  // Rounded so the results screen never shows a fraction.
   score(discoveries, timeBonus) {
-    return this.banked * 2 + discoveries * 100 + timeBonus;
+    return Math.round(this.banked * 2 + discoveries * 100 + timeBonus);
   }
 }

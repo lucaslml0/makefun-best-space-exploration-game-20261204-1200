@@ -63,6 +63,10 @@ export class Game {
       this.state = this.state === 'paused' ? 'playing' : 'paused';
       return;
     }
+    if (input.wasPressed('KeyN')) {
+      const on = this.audio.setEnabled(!this.audio.enabled);
+      this.log.add(this.missionTime, 'info', on ? 'Sound on.' : 'Sound muted.');
+    }
     if (this.state === 'paused') return;
     if (input.wasPressed('KeyM')) {
       this.state = this.state === 'map' ? 'playing' : 'map';
@@ -80,7 +84,7 @@ export class Game {
     this.ship.tick(dt);
     this.audio.setThrust(this.ship.thrusting ? 1 : 0);
     if (this.ship.dead) {
-      this._endGame(this.ship.fuel <= 0 && this.ship.hull > 0 ? 'fuel' : 'hull');
+      this._endGame(this.ship.outOfFuel && this.ship.hull > 0 ? 'fuel' : 'hull');
     }
   }
 
@@ -127,7 +131,7 @@ export class Game {
         // thrust() already burned fuel; integrate() applies the accel.
       } else {
         ship.coast();
-        if (ship.fuel <= 0 && ship.speed < 1) this._endGame('fuel');
+        if (ship.outOfFuel && ship.speed < 1) this._endGame('fuel');
       }
     } else {
       ship.coast();
@@ -300,7 +304,7 @@ export class Game {
       earned: this.resources.earned,
       time: this.missionTime,
       hull: this.ship.hull,
-      score: Math.round(this.resources.score(discoveries, timeBonus)),
+      score: this.resources.score(discoveries, timeBonus),
     };
     if (reason === null) {
       this.state = 'complete';

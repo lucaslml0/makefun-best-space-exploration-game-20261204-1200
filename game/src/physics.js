@@ -2,6 +2,15 @@
 // drag, and circle collisions with planets, the station and asteroids.
 import { CONFIG } from './config.js';
 
+// Keep a body inside the sector: soft bounce off the edge.
+export function clampToWorld(ship) {
+  const m = CONFIG.shipRadius + 4;
+  if (ship.x < m) { ship.x = m; ship.vx = Math.abs(ship.vx) * 0.5; }
+  if (ship.x > CONFIG.worldW - m) { ship.x = CONFIG.worldW - m; ship.vx = -Math.abs(ship.vx) * 0.5; }
+  if (ship.y < m) { ship.y = m; ship.vy = Math.abs(ship.vy) * 0.5; }
+  if (ship.y > CONFIG.worldH - m) { ship.y = CONFIG.worldH - m; ship.vy = -Math.abs(ship.vy) * 0.5; }
+}
+
 // Integrate one step: apply thrust along the heading, clamp speed, move,
 // and keep the ship inside the sector (soft bounce at the edge).
 export function integrate(ship, dt) {
@@ -20,11 +29,7 @@ export function integrate(ship, dt) {
   }
   ship.x += ship.vx * dt;
   ship.y += ship.vy * dt;
-  const m = CONFIG.shipRadius + 4;
-  if (ship.x < m) { ship.x = m; ship.vx = Math.abs(ship.vx) * 0.5; }
-  if (ship.x > CONFIG.worldW - m) { ship.x = CONFIG.worldW - m; ship.vx = -Math.abs(ship.vx) * 0.5; }
-  if (ship.y < m) { ship.y = m; ship.vy = Math.abs(ship.vy) * 0.5; }
-  if (ship.y > CONFIG.worldH - m) { ship.y = CONFIG.worldH - m; ship.vy = -Math.abs(ship.vy) * 0.5; }
+  clampToWorld(ship);
 }
 
 // Circle-vs-circle test between the ship and a world body.

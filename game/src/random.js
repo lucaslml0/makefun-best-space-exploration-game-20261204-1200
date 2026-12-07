@@ -28,6 +28,11 @@ export function range(rng, min, max) {
   return min + rng() * (max - min);
 }
 
+// Pick a whole number in [min, max] from a seeded rng.
+export function rangeInt(rng, min, max) {
+  return min + Math.floor(rng() * (max - min + 1));
+}
+
 // Pick one entry from an array with a seeded rng.
 export function pick(rng, arr) {
   return arr[Math.floor(rng() * arr.length)];

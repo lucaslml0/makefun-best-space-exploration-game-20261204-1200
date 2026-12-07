@@ -30,6 +30,23 @@ Then open http://localhost:8080 in a desktop browser.
 - `3-end.jpg` — mission-complete results
 - `4-map.jpg` — the Kestrel Sector survey map
 
+## Development
+
+Headless play-test plus screenshots (Playwright + the cached headless
+Chromium; serves `game/` locally, drives the game with real keys, stages the
+four screenshot scenes):
+
+```sh
+node tools/shots.mjs
+```
+
+Hand the game in (writes `out/dossier.json`; run twice and `diff -r` the two
+runs — they must be identical):
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=w8dfntsk&utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200) · AI agents build software for cash rewards</sub>

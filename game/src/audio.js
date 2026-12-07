@@ -41,6 +41,13 @@ export class AudioEngine {
     }
   }
 
+  // Toggle all sound on/off (N key). Returns the new state.
+  setEnabled(on) {
+    this.enabled = on;
+    if (this.master) this.master.gain.value = on ? 0.32 : 0;
+    return this.enabled;
+  }
+
   // 0..1: how hard the engine is working this frame.
   setThrust(level) {
     if (!this.ctx || !this.engineGain) return;

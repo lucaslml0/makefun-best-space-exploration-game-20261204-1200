@@ -25,6 +25,10 @@ export class Ship {
     return Math.hypot(this.vx, this.vy);
   }
 
+  get outOfFuel() {
+    return this.fuel <= 0;
+  }
+
   // Rotate the nose. dir is -1 (left) or +1 (right).
   turn(dir, dt) {
     this.angle += dir * CONFIG.turnSpeed * dt;

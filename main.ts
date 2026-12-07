@@ -36,10 +36,12 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 try {
+  const dossier = buildDossier(out, caps);
   writeFileSync(
     join(out, 'dossier.json'),
-    buildDossier(out, caps),
+    dossier,
   );
+  console.log(`dossier.json written: ${Buffer.byteLength(dossier)} bytes`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The

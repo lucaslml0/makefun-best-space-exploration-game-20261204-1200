@@ -424,10 +424,10 @@ export class Renderer {
       ly += 22;
     }
     // Bottom-left: controls + context hint.
-    this._panel(ctx, 14, this.H - 66, 560, 52);
+    this._panel(ctx, 14, this.H - 66, 620, 52);
     ctx.fillStyle = '#cfe0f5';
     ctx.font = '13px "Segoe UI", system-ui, sans-serif';
-    ctx.fillText('W thrust · A/D steer · S brake · E scan · F mine / dock · M map · click planet to set course', 28, this.H - 44);
+    ctx.fillText('W thrust · A/D steer · S brake · E scan · F mine / dock · M map · N mute · click planet to set course', 28, this.H - 44);
     ctx.fillStyle = '#ffd23d';
     ctx.font = 'bold 14px "Segoe UI", system-ui, sans-serif';
     ctx.fillText(s.hint || '', 28, this.H - 24);

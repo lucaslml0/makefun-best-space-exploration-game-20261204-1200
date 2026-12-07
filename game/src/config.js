@@ -27,6 +27,7 @@ export const CONFIG = {
   // Survey + mining.
   scanRange: 240,
   scanTimeSec: 4,
+  scanDecayPerSec: 0.12, // how fast an interrupted scan fades
   mineRange: 200,
   mineRatePerSec: 9,
   cargoMax: 100,

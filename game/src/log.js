@@ -22,6 +22,14 @@ export class DiscoveryLog {
     return this.entries.slice(-this.maxEntries).reverse();
   }
 
+  // Newest-first lines, each truncated to `maxLen` characters for the panel.
+  recentText(maxLen = 44) {
+    return this.recent().map((e) => {
+      const line = `[${DiscoveryLog.formatTime(e.t)}] ${e.text}`;
+      return line.length > maxLen ? line.slice(0, maxLen - 1) + '…' : line;
+    });
+  }
+
   get count() {
     return this.entries.length;
   }

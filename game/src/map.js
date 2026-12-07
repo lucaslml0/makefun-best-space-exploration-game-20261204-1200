@@ -1,7 +1,7 @@
 // Starlight Survey — the sector map: planets, station, asteroid belts,
 // starfield and nebulae, all generated from one seed.
 import { CONFIG, PLANETS, STATION, ASTEROID_BELTS } from './config.js';
-import { mulberry32, range } from './random.js';
+import { mulberry32, range, rangeInt } from './random.js';
 
 // Build the whole sector from a seed. Returns plain data; planets.js owns
 // the mutable survey state that sits on top of these definitions.
@@ -37,7 +37,7 @@ export function buildSector(seed) {
       const a = rng() * Math.PI * 2;
       const d = Math.sqrt(rng()) * belt.r;
       const verts = [];
-      const n = 7 + Math.floor(rng() * 4);
+      const n = rangeInt(rng, 7, 10);
       for (let v = 0; v < n; v++) verts.push(range(rng, 0.7, 1.3));
       asteroids.push({
         x: belt.cx + Math.cos(a) * d,

@@ -64,4 +64,12 @@ export class Input {
     this.pressed.clear();
     this.mouse.clicked = false;
   }
+
+  // Clear all input state (e.g. when a new game starts, so a held key from
+  // the title screen never leaks into play).
+  reset() {
+    this.held.clear();
+    this.pressed.clear();
+    this.mouse.clicked = false;
+  }
 }
